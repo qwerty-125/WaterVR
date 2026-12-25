@@ -230,7 +230,7 @@ public final class DevUi {
                 }
                 Object systemService = ctx.getSystemService("clipboard");
                 Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.content.ClipboardManager");
-                ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("StormVR falha", r));
+                ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("WaterVR falha", r));
                 Toast.makeText(ctx, "Relatório copiado", 0).show();
             }
         }, 4, null));

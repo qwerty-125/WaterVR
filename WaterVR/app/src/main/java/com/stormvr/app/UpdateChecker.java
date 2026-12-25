@@ -577,7 +577,7 @@ public final class UpdateChecker {
         card.setBackground(Ui.INSTANCE.round(Ui.INSTANCE.getCARD(), 24, act, Ui.INSTANCE.getACCENT()));
         card.setPadding(function1.invoke(22).intValue(), function1.invoke(20).intValue(), function1.invoke(22).intValue(), function1.invoke(16).intValue());
         TextView $this$showDialog_u24lambda_u2415 = new TextView(act);
-        $this$showDialog_u24lambda_u2415.setText("⬆  Nova versão do StormVR");
+        $this$showDialog_u24lambda_u2415.setText("⬆  Nova versão do WaterVR");
         $this$showDialog_u24lambda_u2415.setTextSize(19.0f);
         $this$showDialog_u24lambda_u2415.setTextColor(-1);
         $this$showDialog_u24lambda_u2415.setTypeface(Typeface.create("sans-serif-medium", 1));

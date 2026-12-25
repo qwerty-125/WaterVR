@@ -375,7 +375,7 @@ public final class MainActivity extends StormActivity {
         Intrinsics.checkNotNullParameter(r, "$r");
         Object systemService = this$0.getSystemService("clipboard");
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.content.ClipboardManager");
-        ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("StormVR falha", r));
+        ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("WaterVR falha", r));
         Toast.makeText(this$0, "Relatório copiado", 0).show();
         CrashLog.INSTANCE.clear(this$0);
     }
