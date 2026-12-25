@@ -1,0 +1,14 @@
+package com.stormvr.app.vrroom;
+
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: VrRenderer.kt */
+/* JADX INFO: loaded from: classes10.dex */
+@Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0005\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"CB_LENS_FS", "", "FS_FS", "FS_VS", "LENS_FS", "LENS_VS", "app_arcoreDebug"}, k = 2, mv = {1, 9, 0}, xi = 48)
+public final class VrRendererKt {
+    private static final String CB_LENS_FS = "\nprecision highp float;\nuniform sampler2D uTex;\nuniform vec3 uK;\nuniform vec4 uScrL;\nuniform vec4 uScrR;\nuniform vec4 uTexL;\nuniform vec4 uTexR;\nvarying vec2 vUV;\nvoid main() {\n  float eye = step(0.5, vUV.x);\n  vec4 sp = eye < 0.5 ? uScrL : uScrR;\n  vec4 tp = eye < 0.5 ? uTexL : uTexR;\n  vec2 t = vec2(vUV.x * sp.x - sp.z, vUV.y * sp.y - sp.w);\n  float r2 = dot(t, t);\n  float f = 1.0 + uK.x * r2 + uK.y * r2 * r2 + uK.z * r2 * r2 * r2;\n  vec2 d = t * f;\n  vec2 s = vec2((d.x + tp.z) / tp.x, (d.y + tp.w) / tp.y);\n  if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) {\n    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);\n  } else {\n    gl_FragColor = texture2D(uTex, vec2(s.x * 0.5 + eye * 0.5, s.y));\n  }\n}\n";
+    private static final String FS_FS = "\n#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nuniform samplerExternalOES uTexture;\nvarying vec2 vUV;\nvoid main() { gl_FragColor = texture2D(uTexture, vUV); }\n";
+    private static final String FS_VS = "\nattribute vec2 aPos;\nuniform mat4 uTex;\nuniform vec2 uScale;\nvarying vec2 vUV;\nvoid main() {\n  vUV = (uTex * vec4(aPos.x * 0.5 + 0.5, aPos.y * 0.5 + 0.5, 0.0, 1.0)).xy;\n  gl_Position = vec4(aPos * uScale, 0.0, 1.0);\n}\n";
+    private static final String LENS_FS = "\nprecision highp float;\nuniform sampler2D uTex;\nuniform float uK1;\nuniform float uK2;\nuniform float uAspect;\nuniform float uSep;\nvarying vec2 vUV;\nvoid main() {\n  float eye = step(0.5, vUV.x);\n  vec2 e = vec2((vUV.x - eye * 0.5) * 2.0, vUV.y);\n  e.x = e.x + (eye < 0.5 ? uSep : -uSep);\n  vec2 p = (e - 0.5) * 2.0;\n  p.x = p.x * uAspect;\n  float r2 = dot(p, p);\n  float sc = 1.0 + uK1 * r2 + uK2 * r2 * r2;\n  vec2 s = 0.5 + (e - 0.5) * sc;\n  if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) {\n    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);\n  } else {\n    gl_FragColor = texture2D(uTex, vec2(s.x * 0.5 + eye * 0.5, s.y));\n  }\n}\n";
+    private static final String LENS_VS = "\nattribute vec2 aPos;\nvarying vec2 vUV;\nvoid main() {\n  vUV = aPos * 0.5 + 0.5;\n  gl_Position = vec4(aPos, 0.0, 1.0);\n}\n";
+}

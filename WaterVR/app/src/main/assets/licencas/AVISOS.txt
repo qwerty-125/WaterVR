@@ -1,0 +1,25 @@
+WaterVR é uma versão modificada do StormVR 0.5, criado por OLUKE:
+https://github.com/oluke0f-art/StormVR
+
+As modificações foram feitas em dezembro de 2026 pelo projeto WaterVR, que é independente: OLUKE não o fez, não o revisou e não responde por ele.
+
+Licença: GNU AGPL v3. Você pode usar, estudar, modificar e redistribuir, mantendo esta licença, os créditos e o código-fonte à disposição. O programa vem SEM NENHUMA GARANTIA.
+
+Código-fonte: https://github.com/qwerty-125/WaterVR
+Cada versão publicada traz também o arquivo "WaterVR-<versão>-codigo-fonte.zip".
+
+COMPONENTES
+• Moonlight (moonlight-common-c) e Artemis: GPL v3
+• OpenSaber, de Daniel Isenmann: MIT
+• MediaPipe, LiteRT, OpenCV, OkHttp, Okio, Gson, Guava, Flogger, AndroidX, Kotlin: Apache 2.0
+• OpenSSL 1.1.1: licenças OpenSSL e SSLeay. Este produto inclui software desenvolvido pelo OpenSSL Project para uso no OpenSSL Toolkit (http://www.openssl.org/) e software criptográfico escrito por Eric Young (eay@cryptsoft.com)
+• Opus e JCodec: BSD
+• ENet, Shizuku API: MIT
+• Bouncy Castle: licença própria, no estilo MIT
+• Protocol Buffers: BSD
+• Fonte Gugi: SIL Open Font License
+• ARCore (Google Play Services para RA): termos do Google, https://developers.google.com/ar/develop/terms
+
+Este aplicativo é executado com o Google Play Services para RA (ARCore), fornecido pela Google e regido pela Política de Privacidade do Google.
+
+Os textos completos estão em "Terceiros" e "AGPL-3.0".

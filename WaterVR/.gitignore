@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+*.apk
+*.jks
+*.keystore
+app/libs/*.jar
+assinatura-NAO-PUBLICAR/
+*.properties.local
