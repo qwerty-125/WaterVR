@@ -21,7 +21,7 @@ public final class Licenses {
     private static void open(Activity a, String title, String file, boolean more) {
         float d = a.getResources().getDisplayMetrics().density;
         TextView text = new TextView(a);
-        text.setText(read(a, file));
+        text.setText(readAsset(a, "licencas/" + file));
         text.setTextSize(13.0f);
         text.setTextIsSelectable(true);
         text.setPadding((int) (20 * d), (int) (12 * d), (int) (20 * d), (int) (12 * d));
@@ -35,8 +35,8 @@ public final class Licenses {
         b.show();
     }
 
-    private static String read(Activity a, String file) {
-        try (InputStream in = a.getAssets().open("licencas/" + file)) {
+    static String readAsset(Activity a, String file) {
+        try (InputStream in = a.getAssets().open(file)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;

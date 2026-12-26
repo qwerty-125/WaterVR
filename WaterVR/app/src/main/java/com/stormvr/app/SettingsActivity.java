@@ -125,7 +125,7 @@ public final class SettingsActivity extends StormActivity {
             public final View invoke() {
                 return SettingsActivity.this.pageMoonlight();
             }
-        })), TuplesKt.to("💜 Apoie e redes", Ui.INSTANCE.lazy(this, new Function0<View>() { // from class: com.stormvr.app.SettingsActivity.onCreate.9
+        })), TuplesKt.to("💜 Ajudar OLuke", Ui.INSTANCE.lazy(this, new Function0<View>() { // from class: com.stormvr.app.SettingsActivity.onCreate.9
             /* JADX WARN: Can't rename method to resolve collision */
             @Override // kotlin.jvm.functions.Function0
             public final View invoke() {

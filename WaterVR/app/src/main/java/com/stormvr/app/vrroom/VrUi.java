@@ -204,6 +204,15 @@ public final class VrUi {
         return this.ring;
     }
 
+    /** Recua o corte até o último espaço, para não partir palavra. */
+    static int wrapAt(String text, int fits) {
+        if (fits >= text.length() || text.charAt(fits) == ' ') {
+            return fits;
+        }
+        int space = text.lastIndexOf(' ', fits);
+        return space > 0 ? space : fits;
+    }
+
     public final void drawNotice(final String title, final String text) {
         Intrinsics.checkNotNullParameter(title, "title");
         Intrinsics.checkNotNullParameter(text, "text");
@@ -244,6 +253,7 @@ public final class VrUi {
                 VrUi.this.paint.setColor(-1);
                 TextPaint tp = new TextPaint(VrUi.this.paint);
                 int n1 = RangesKt.coerceAtMost(RangesKt.coerceAtLeast(tp.breakText(text, true, 1200.0f, null), 1), text.length());
+                n1 = wrapAt(text, n1);
                 String l1 = text.substring(0, n1);
                 Intrinsics.checkNotNullExpressionValue(l1, "substring(...)");
                 String strSubstring = text.substring(n1);

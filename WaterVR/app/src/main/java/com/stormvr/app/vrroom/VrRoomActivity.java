@@ -4895,6 +4895,20 @@ public final class VrRoomActivity extends Activity {
         return true;
     }
 
+    /** Liga ou desliga a visão real; com a câmera pausada por calor, explica em vez de trocar a opção sem efeito. */
+    private boolean toggleSeeThrough() {
+        if (this.state.heatPaused) {
+            String temp = this.thermal == null ? "" : " (bateria " + String.format("%.1f", this.thermal.batteryTempC()) + " °C)";
+            vrNotice("Câmera pausada pelo calor", "O celular está quente" + temp + ". Ela volta sozinha quando ele esfriar.", 5000L);
+            Log.i("VRRoom", "visão real recusada: câmera pausada por calor");
+            return false;
+        }
+        this.state.setPassthrough(!this.state.getPassthrough());
+        stopAr();
+        startAr();
+        return true;
+    }
+
     private void heatNotice(String text) {
         if (this.state.getStereo() && !this.state.getFullscreen()) {
             vrNotice("WaterVR", text, 12000L);
@@ -5081,11 +5095,7 @@ public final class VrRoomActivity extends Activity {
                     }
                     break;
                 case TvHome.SEE_THROUGH:
-                    if (!state.heatPaused) {
-                        state.setPassthrough(!state.getPassthrough());
-                        stopAr();
-                        startAr();
-                    }
+                    toggleSeeThrough();
                     break;
                 case TvHome.COMFORT:
                 case TvHome.PAD:
@@ -8941,9 +8951,7 @@ public final class VrRoomActivity extends Activity {
                 applyLite();
                 break;
             case 14:
-                this.state.setPassthrough(!this.state.getPassthrough());
-                stopAr();
-                startAr();
+                toggleSeeThrough();
                 break;
             case 15:
                 this.state.setRecenter(true);
@@ -9394,13 +9402,9 @@ public final class VrRoomActivity extends Activity {
                 }
                 break;
             case HandGesture.SEE_THROUGH:
-                if (this.state.heatPaused) {
-                    vrNotice("Visão real indisponível", "A câmera está pausada até o celular esfriar.", 2500L);
+                if (!toggleSeeThrough()) {
                     return false;
                 }
-                this.state.setPassthrough(!this.state.getPassthrough());
-                stopAr();
-                startAr();
                 break;
             case HandGesture.HOME:
                 if (this.tvApp != 0) {

@@ -2953,6 +2953,10 @@ public final class VrRenderer implements GLSurfaceView.Renderer, SensorEventList
         }
     }
 
+    /** Altura do aviso na tela; NaN quando não há aviso. */
+    private float noticeZ = Float.NaN;
+    private final float[] noticeHit = new float[3];
+
     private final void drawSurf(SurfProg p, float s0, float z0, float w, float h, float depth) {
         GLES20.glUniformMatrix4fv(p.getUVP(), 1, false, this.vp, 0);
         GLES20.glUniform4f(p.getURect(), s0, z0, w, h);
@@ -3095,6 +3099,15 @@ public final class VrRenderer implements GLSurfaceView.Renderer, SensorEventList
             float h = (200.0f * w) / 1400.0f;
             float x = hidden ? tb.getCx() : win.getCx();
             float z = hidden ? tb.getCz() + (tb.getH() / 2.0f) + (h / 2.0f) + 0.05f : ((win.getCz() + (win.getH() / 2.0f)) - (h / 2.0f)) - (win.getH() * 0.04f);
+            if (!hidden) {
+                // Parte do topo da tela, mas desce até onde a pessoa olha: preso no topo, some para quem olha a barra.
+                float[] g = this.st.getGaze();
+                float from = Float.isNaN(this.noticeZ) ? z : this.noticeZ;
+                this.noticeZ = this.st.intersectSurface(this.st.getHeadX(), this.st.getHeadY(), this.st.getHeadZ(), g[0], g[1], g[2], this.noticeHit)
+                        ? NoticeSpot.follow(from, this.noticeHit[1], 0.2f * this.st.getDistance(), win.getCz() - (win.getH() / 2.0f) + (h / 2.0f), z)
+                        : from;
+                z = this.noticeZ;
+            }
             boolean noticeBlendWas = GLES20.glIsEnabled(3042);
             GLES20.glEnable(3042);
             GLES20.glBlendFunc(770, 771);
@@ -3102,6 +3115,8 @@ public final class VrRenderer implements GLSurfaceView.Renderer, SensorEventList
             if (!noticeBlendWas) {
                 GLES20.glDisable(3042);
             }
+        } else {
+            this.noticeZ = Float.NaN;
         }
         if (this.st.getHandsOn() && this.ui.getMenuOpen() && !hidden) {
             GLES20.glBindTexture(3553, this.ui.getStatus().getTexId());

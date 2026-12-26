@@ -158,7 +158,6 @@ public final class MainActivity extends StormActivity {
         $this$onCreate_u24lambda_u240.addView(buildUi(), new FrameLayout.LayoutParams(-1, -1));
         this.rootFrame = $this$onCreate_u24lambda_u240;
         FrameLayout frameLayout = this.rootFrame;
-        FrameLayout frameLayout2 = null;
         if (frameLayout == null) {
             Intrinsics.throwUninitializedPropertyAccessException("rootFrame");
             frameLayout = null;
@@ -170,20 +169,12 @@ public final class MainActivity extends StormActivity {
             Intrinsics.throwUninitializedPropertyAccessException("prefs");
             prefs = null;
         }
-        if (!prefs.getFirstRunDone()) {
-            FrameLayout frameLayout3 = this.rootFrame;
-            if (frameLayout3 == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("rootFrame");
-            } else {
-                frameLayout2 = frameLayout3;
+        boolean firstRun = !prefs.getFirstRunDone();
+        Changelog.showIfNew(this, () -> {
+            if (firstRun) {
+                this.rootFrame.post(() -> onCreate$lambda$1(this));
             }
-            frameLayout2.post(new Runnable() { // from class: com.stormvr.app.MainActivity$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
-                public final void run() {
-                    MainActivity.onCreate$lambda$1(MainActivity.this);
-                }
-            });
-        }
+        });
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
         }
@@ -869,6 +860,20 @@ public final class MainActivity extends StormActivity {
         creditText.setPadding(buildUi$dp(this, 8), 0, 0, 0);
         credit.addView(creditText);
         $this$buildUi_u24lambda_u2417.addView(credit);
+        TextView changelog = new TextView(this);
+        changelog.setText("📋  Changelog");
+        changelog.setTextSize(13.0f);
+        changelog.setTypeface(Typeface.DEFAULT_BOLD);
+        changelog.setTextColor(Color.argb(187, 255, 255, 255));
+        changelog.setGravity(17);
+        changelog.setPadding(buildUi$dp(this, 18), 0, buildUi$dp(this, 18), 0);
+        changelog.setBackground(Ui.INSTANCE.soft(this, Ui.INSTANCE.getCARD(), 30));
+        changelog.setOnClickListener(v -> Changelog.show(this, null));
+        LinearLayout.LayoutParams changelogLp = new LinearLayout.LayoutParams(-2, buildUi$dp(this, 44));
+        changelogLp.gravity = 1;
+        changelogLp.topMargin = buildUi$dp(this, 8);
+        changelogLp.bottomMargin = buildUi$dp(this, 8);
+        $this$buildUi_u24lambda_u2417.addView(changelog, changelogLp);
         LinearLayout $this$buildUi_u24lambda_u2422 = new LinearLayout(this);
         $this$buildUi_u24lambda_u2422.setOrientation(0);
         $this$buildUi_u24lambda_u2422.setGravity(17);
@@ -956,7 +961,7 @@ public final class MainActivity extends StormActivity {
             }
         });
         TextView $this$buildUi_u24lambda_u2429 = new TextView(this);
-        $this$buildUi_u24lambda_u2429.setText("Me pague um café");
+        $this$buildUi_u24lambda_u2429.setText("Ajudar OLuke");
         $this$buildUi_u24lambda_u2429.setTextSize(13.0f);
         $this$buildUi_u24lambda_u2429.setTextColor(Color.argb(187, 255, 255, 255));
         $this$buildUi_u24lambda_u2429.setTypeface(Typeface.DEFAULT_BOLD);

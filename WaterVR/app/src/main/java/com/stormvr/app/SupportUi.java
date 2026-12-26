@@ -37,7 +37,7 @@ public final class SupportUi {
         Intrinsics.checkNotNullParameter(c, "c");
         Intrinsics.checkNotNullParameter(parent, "parent");
         LinearLayout help = Ui.INSTANCE.section(c, "💜", "Me ajude a continuar melhorando o StormVR", "O StormVR é feito por uma pessoa só, no tempo livre. Se ele está te ajudando, qualquer valor no LivePix paga o tempo de desenvolvimento e garante mais novidades.");
-        help.addView(Ui.INSTANCE.button(c, "💜  Apoiar pelo LivePix", true, new Function0<Unit>() { // from class: com.stormvr.app.SupportUi.addTo.1
+        help.addView(Ui.INSTANCE.button(c, "💜  Ajudar OLuke", true, new Function0<Unit>() { // from class: com.stormvr.app.SupportUi.addTo.1
             @Override // kotlin.jvm.functions.Function0
             public /* bridge */ /* synthetic */ Unit invoke() {
                 invoke2();

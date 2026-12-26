@@ -1,0 +1,24 @@
+# 1.0.0-beta4
+• Este changelog: aparece na primeira abertura de cada versão e no botão "Changelog" da tela inicial.
+• Os botões de apoio ao criador do StormVR agora se chamam "Ajudar OLuke".
+
+# 1.0.0-beta3
+• Com a câmera pausada pelo calor, o botão da câmera explica o motivo e mostra a temperatura.
+• Os avisos da Sala VR aparecem na altura do olhar.
+• Os avisos não cortam mais palavras no meio.
+
+# 1.0.0-beta2
+• O app passou a procurar novas versões do WaterVR no GitHub.
+
+# 1.0.0-beta1
+• Primeira beta, com tela de créditos e licenças.
+• A S Pen saiu do app, porque o componente da Samsung não pode ser distribuído junto.
+
+# Antes da beta (0.5 a 0.11)
+• Mãos: laser com mira, gestos e descanso quando não há mãos à vista.
+• Controle: laser pelos analógicos ou por movimento, sensibilidade e botões configuráveis.
+• Digitação por voz na Sala VR, com opção de teclado apenas por voz.
+• Conforto: protetores contra luz intensa e luz azul, ajuste das lentes e firmeza da sala.
+• Segurança: limite de área e aviso de obstáculos (experimental).
+• Proteção de calor, perfis de desempenho e diagnóstico da sessão.
+• VR Home, a tela inicial dentro da Sala VR, e novo visual azul.

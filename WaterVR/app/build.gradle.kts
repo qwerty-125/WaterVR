@@ -18,8 +18,8 @@ android {
         applicationId = "com.watervr.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 38
-        versionName = "1.0.0-beta2"
+        versionCode = 40
+        versionName = "1.0.0-beta4"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "FLAVOR", "\"arcore\"")
         buildConfigField("boolean", "SABER_ONLY", "false")
